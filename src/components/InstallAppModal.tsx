@@ -78,11 +78,11 @@ export const InstallAppModal: React.FC = () => {
 
             {/* App identity header */}
             <div className="flex items-center gap-4 pr-8">
-              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-amber-400/30 bg-[#0b0b0f] shadow-lg">
+              <div className="h-14 w-14 shrink-0 drop-shadow-lg">
                 <img
                   src="/icons/icon-192.png"
                   alt="Paul Photography App Icon"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               </div>
               <div>
