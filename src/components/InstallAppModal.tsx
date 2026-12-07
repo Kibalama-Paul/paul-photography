@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Copy,
   Download,
+  Monitor,
   MoreVertical,
   PlusSquare,
   Share,
@@ -24,8 +25,8 @@ export const InstallAppModal: React.FC = () => {
     triggerNativeInstall,
   } = usePwaInstall();
 
-  const [selectedTab, setSelectedTab] = useState<'ios' | 'android'>(
-    platform === 'ios' ? 'ios' : 'android'
+  const [selectedTab, setSelectedTab] = useState<'desktop' | 'ios' | 'android'>(
+    platform === 'desktop' ? 'desktop' : platform === 'ios' ? 'ios' : 'android'
   );
   const [copiedUrl, setCopiedUrl] = useState(false);
 
@@ -35,13 +36,16 @@ export const InstallAppModal: React.FC = () => {
 
   useEffect(() => {
     if (isModalOpen) {
-      setSelectedTab(platform === 'ios' ? 'ios' : 'android');
+      setSelectedTab(platform === 'desktop' ? 'desktop' : platform === 'ios' ? 'ios' : 'android');
     }
   }, [isModalOpen, platform]);
 
   const handleCopyUrl = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.origin);
+      const targetUrl = isAdminRoute
+        ? `${window.location.origin}/admin/`
+        : window.location.origin;
+      await navigator.clipboard.writeText(targetUrl);
       setCopiedUrl(true);
       setTimeout(() => setCopiedUrl(false), 2000);
     } catch {
@@ -121,7 +125,19 @@ export const InstallAppModal: React.FC = () => {
             )}
 
             {/* Platform Switcher Tabs */}
-            <div className="mt-5 grid grid-cols-2 gap-1.5 rounded-xl bg-white/5 p-1 border border-white/10">
+            <div className="mt-5 grid grid-cols-3 gap-1.5 rounded-xl bg-white/5 p-1 border border-white/10">
+              <button
+                type="button"
+                onClick={() => setSelectedTab('desktop')}
+                className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-all cursor-pointer ${
+                  selectedTab === 'desktop'
+                    ? 'bg-white text-neutral-950 shadow-sm'
+                    : 'text-gray-300 hover:text-white'
+                }`}
+              >
+                <Monitor className="h-3.5 w-3.5" />
+                <span>Mac / PC</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setSelectedTab('ios')}
@@ -132,7 +148,7 @@ export const InstallAppModal: React.FC = () => {
                 }`}
               >
                 <Smartphone className="h-3.5 w-3.5" />
-                <span>iOS (iPhone / iPad)</span>
+                <span>iPhone / iPad</span>
               </button>
               <button
                 type="button"
@@ -149,7 +165,69 @@ export const InstallAppModal: React.FC = () => {
             </div>
 
             {/* Instructions Content */}
-            {selectedTab === 'ios' ? (
+            {selectedTab === 'desktop' ? (
+              <div className="mt-4 space-y-2.5 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-xs text-gray-200">
+                <div className="flex items-start gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-600/30 font-bold text-purple-200 border border-purple-500/40">
+                    1
+                  </span>
+                  <div className="pt-0.5">
+                    <p className="font-semibold text-white flex items-center gap-1.5">
+                      <span>Open Chrome / Edge menu</span>
+                      <MoreVertical className="h-3.5 w-3.5 text-cyan-400" />
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-gray-400">
+                      Click the three dots in the top-right corner of Chrome while viewing{' '}
+                      <span className="text-gray-200 font-mono">{isAdminRoute ? '/admin/' : 'this page'}</span>.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-600/30 font-bold text-purple-200 border border-purple-500/40">
+                    2
+                  </span>
+                  <div className="pt-0.5">
+                    <p className="font-semibold text-white">
+                      Cast, save, and share &rarr; Install page as app&hellip;
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-gray-400">
+                      Or in Safari on Mac, choose <strong className="text-gray-200">File &rarr; Add to Dock&hellip;</strong>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-purple-600/30 font-bold text-purple-200 border border-purple-500/40">
+                    3
+                  </span>
+                  <div className="pt-0.5">
+                    <p className="font-semibold text-white">
+                      Confirm &ldquo;Install&rdquo;
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-gray-400">
+                      {isAdminRoute
+                        ? 'Paul Photography Admin will appear in your Mac Dock & Chrome Apps alongside Paul Photography.'
+                        : 'Paul Photography will appear in your Mac Dock & Chrome Apps.'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-gray-400 truncate">
+                    {isAdminRoute ? 'Admin URL ready to copy' : 'Site URL ready to copy'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyUrl}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-[11px] font-semibold text-white cursor-pointer shrink-0"
+                  >
+                    {copiedUrl ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                    <span>{copiedUrl ? 'Copied' : 'Copy URL'}</span>
+                  </button>
+                </div>
+              </div>
+            ) : selectedTab === 'ios' ? (
               <div className="mt-4 space-y-3">
                 {isIosInAppOrOther && (
                   <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
