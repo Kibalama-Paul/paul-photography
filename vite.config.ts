@@ -112,6 +112,12 @@ function paulDevApiPlugin() {
         const rawUrl = req.url || '';
         const url = rawUrl.split('?')[0];
 
+        if (req.method === 'GET' && (url === '/admin' || url === '/admin/' || url === '/admin/selection')) {
+          req.url = '/admin/index.html';
+          next();
+          return;
+        }
+
         // 1. Bookings API
         if (
           url === '/api/bookings' ||
@@ -575,6 +581,14 @@ function paulDevApiPlugin() {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), paulDevApiPlugin()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        admin: path.resolve(__dirname, 'admin/index.html'),
+      },
+    },
+  },
   server: {
     host: '0.0.0.0',
     port: 3000,

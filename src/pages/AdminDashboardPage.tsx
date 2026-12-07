@@ -34,6 +34,22 @@ const DEFAULT_PIN = '2567';
 
 export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNavigate }) => {
   const { isStandalone, handleInstallClick } = usePwaInstall();
+  const isOnDedicatedAdminPath =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+
+  const handleInstallAdminApp = () => {
+    if (isOnDedicatedAdminPath) {
+      handleInstallClick();
+      return;
+    }
+    // Leave "/" so the browser loads /admin/ with its own /admin-manifest.webmanifest (separate app ID)
+    if (isStandalone) {
+      window.open('/admin/', '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.assign('/admin/');
+    }
+  };
+
   // Authentication State
   const [passcode, setPasscode] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
@@ -652,14 +668,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
           <div className="mt-6 pt-4 border-t border-white/10 text-[11px] text-gray-400 flex flex-col items-center gap-2.5">
             <span>Authorized Personnel Only • Paul Photography CMS</span>
-            {!isStandalone && (
+            {!(isStandalone && isOnDedicatedAdminPath) && (
               <button
                 type="button"
-                onClick={handleInstallClick}
+                onClick={handleInstallAdminApp}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-purple-600/80 to-cyan-600/80 hover:from-purple-500 hover:to-cyan-500 text-white text-[11px] font-semibold shadow-sm cursor-pointer transition-all"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Install Admin App</span>
+                <span>{isOnDedicatedAdminPath ? 'Install Admin App' : 'Open & Install Separate Admin App'}</span>
               </button>
             )}
           </div>
@@ -714,14 +730,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {!isStandalone && (
+          {!(isStandalone && isOnDedicatedAdminPath) && (
             <button
               type="button"
-              onClick={handleInstallClick}
+              onClick={handleInstallAdminApp}
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all shadow-md shadow-purple-900/30"
             >
               <Download className="w-4 h-4" />
-              <span>Install Admin App</span>
+              <span>{isOnDedicatedAdminPath ? 'Install Admin App' : 'Install Separate Admin App'}</span>
             </button>
           )}
 

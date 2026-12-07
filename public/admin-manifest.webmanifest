@@ -1,10 +1,10 @@
 {
-  "id": "/#admin",
+  "id": "/admin/",
   "name": "Paul Photography Admin",
   "short_name": "Paul Admin",
   "description": "Studio admin dashboard for Paul Photography 256 — manage galleries, bookings, receipts, and client proofing.",
-  "start_url": "/#admin",
-  "scope": "/",
+  "start_url": "/admin/",
+  "scope": "/admin/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#121024",

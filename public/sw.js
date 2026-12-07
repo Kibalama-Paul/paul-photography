@@ -1,6 +1,7 @@
-const CACHE_NAME = 'paul-photography-v3';
+const CACHE_NAME = 'paul-photography-v4';
 const APP_SHELL = [
   '/',
+  '/admin/',
   '/manifest.webmanifest',
   '/admin-manifest.webmanifest',
   '/icons/icon-192.png',
@@ -59,6 +60,11 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match('/')))
+      .catch(() =>
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
+          return url.pathname.startsWith('/admin') ? caches.match('/admin/') : caches.match('/');
+        })
+      )
   );
 });

@@ -31,8 +31,7 @@ export const InstallAppModal: React.FC = () => {
 
   const isAdminRoute =
     typeof window !== 'undefined' &&
-    (window.location.hash.toLowerCase().includes('admin') ||
-      window.location.pathname.toLowerCase().includes('admin'));
+    window.location.pathname.startsWith('/admin');
 
   useEffect(() => {
     if (isModalOpen) {

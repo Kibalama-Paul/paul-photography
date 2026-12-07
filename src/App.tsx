@@ -25,11 +25,10 @@ function parseRoute(): { page: PageRoute; sessionId?: string; isAdmin?: boolean 
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
   const searchParams = new URLSearchParams(window.location.search);
 
-  // 1. Dedicated Admin routes (/admin, /admin-selection and /admin-selction)
-  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-    return { page: 'admin' };
-  }
+  // 1. Dedicated Admin routes (/admin, /admin/selection, /admin-selection and /admin-selction)
   if (
+    pathname === '/admin/selection' ||
+    pathname.startsWith('/admin/selection/') ||
     pathname === '/admin-selection' ||
     pathname.startsWith('/admin-selection/') ||
     pathname === '/admin-selction' ||
@@ -38,6 +37,9 @@ function parseRoute(): { page: PageRoute; sessionId?: string; isAdmin?: boolean 
     hash === 'admin-selction'
   ) {
     return { page: 'proofing', sessionId: undefined, isAdmin: true };
+  }
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return { page: 'admin' };
   }
 
   // 2. Client Selection routes (/client-selection and /client-selection/:sessionId)
@@ -112,32 +114,11 @@ export const App: React.FC = () => {
 
   const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
 
-  // ── Dynamic PWA Manifest & Icon switching for Admin Dashboard ──
+  // Keep document title reflective of active portal without mutating <link rel="manifest">
+  // (index.html owns "/" manifest; admin/index.html owns "/admin/" manifest so both install as separate apps)
   useEffect(() => {
     const isAdminRoute =
       currentPage === 'admin' || (currentPage === 'proofing' && isProofingAdmin);
-
-    const manifestLink = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
-    const iconLink = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    const appleIconLink = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
-    const appleTitleMeta = document.querySelector<HTMLMetaElement>('meta[name="apple-mobile-web-app-title"]');
-    const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-
-    if (manifestLink) {
-      manifestLink.href = isAdminRoute ? '/admin-manifest.webmanifest' : '/manifest.webmanifest';
-    }
-    if (iconLink) {
-      iconLink.href = isAdminRoute ? '/icons/admin-icon-192.png' : '/icons/icon-192.png';
-    }
-    if (appleIconLink) {
-      appleIconLink.href = isAdminRoute ? '/icons/admin-apple-touch-icon.png' : '/icons/apple-touch-icon.png';
-    }
-    if (appleTitleMeta) {
-      appleTitleMeta.content = isAdminRoute ? 'Paul Admin' : 'Paul Photo';
-    }
-    if (themeColorMeta) {
-      themeColorMeta.content = isAdminRoute ? '#121024' : '#0b0b0f';
-    }
     document.title = isAdminRoute ? 'Paul Photography • Admin Dashboard' : 'Paul Photography';
   }, [currentPage, isProofingAdmin]);
 
@@ -194,6 +175,10 @@ export const App: React.FC = () => {
   }, []);
 
   const handleNavigate = (page: PageRoute) => {
+    if (window.location.pathname.startsWith('/admin') && page !== 'admin') {
+      window.location.assign(`/#${page}`);
+      return;
+    }
     setCurrentPage(page);
     if (page === 'proofing') {
       window.history.pushState({}, '', '/client-selection');
