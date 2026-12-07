@@ -3,7 +3,7 @@ import { PageRoute, PortfolioMediaItem } from '../types';
 import { getPortfolioMediaBySection, PORTFOLIO_MEDIA_EVENT } from '../utils/portfolioMediaStore';
 import { subscribeToPortfolioUpdates, fetchPortfolioFromCloud } from '../utils/cloudSync';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, Briefcase, Film, Calendar, CheckCircle, Play, X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { Award, Briefcase, Film, Calendar, CheckCircle } from 'lucide-react';
 
 interface PortfolioPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -14,7 +14,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
   const [ceoReelMedia, setCeoReelMedia] = useState<PortfolioMediaItem[]>(() => getPortfolioMediaBySection('ceo-reel'));
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [lightboxItem, setLightboxItem] = useState<PortfolioMediaItem | null>(null);
 
   // Sync with local store updates
   useEffect(() => {
@@ -103,23 +102,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
       description: "Mentoring emerging photographers in manual exposure, lighting setups, and post-production."
     }
   ];
-
-  // Lightbox navigation for portfolio gallery
-  const portfolioGalleryItems = portfolioMedia.filter((m) => m.type === 'image' || m.type === 'video');
-
-  const handleLightboxPrev = () => {
-    if (!lightboxItem) return;
-    const idx = portfolioGalleryItems.findIndex((m) => m.id === lightboxItem.id);
-    if (idx > 0) setLightboxItem(portfolioGalleryItems[idx - 1]);
-    else setLightboxItem(portfolioGalleryItems[portfolioGalleryItems.length - 1]);
-  };
-
-  const handleLightboxNext = () => {
-    if (!lightboxItem) return;
-    const idx = portfolioGalleryItems.findIndex((m) => m.id === lightboxItem.id);
-    if (idx < portfolioGalleryItems.length - 1) setLightboxItem(portfolioGalleryItems[idx + 1]);
-    else setLightboxItem(portfolioGalleryItems[0]);
-  };
 
   return (
     <div className="min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
@@ -279,73 +261,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* ── PORTFOLIO SHOWCASE GALLERY ─────────────────────────── */}
-        {portfolioMedia.length > 0 && (
-          <div className="mb-14 pt-8 border-t border-white/10">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">PORTFOLIO SHOWCASE</h2>
-              <p className="text-xs text-gray-400 mt-1">A curated collection of signature images & video work</p>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-              {portfolioMedia.map((media, index) => (
-                <motion.div
-                  key={media.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: Math.min(index * 0.05, 0.5), duration: 0.4 }}
-                  className="relative group rounded-2xl overflow-hidden border border-white/15 bg-neutral-900 aspect-[3/4] cursor-pointer shadow-xl hover:border-purple-400/40 transition-all"
-                  onClick={() => setLightboxItem(media)}
-                >
-                  {media.type === 'image' ? (
-                    <img
-                      src={media.url}
-                      alt={media.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="relative w-full h-full">
-                      <video
-                        src={media.url}
-                        className="w-full h-full object-cover"
-                        muted
-                        playsInline
-                        preload="metadata"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <div className="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center border border-white/20">
-                          <Play className="w-6 h-6 text-white fill-white ml-0.5" />
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-
-                  {/* Title overlay */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-white drop-shadow-lg truncate">{media.title}</span>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
-                      media.type === 'video'
-                        ? 'bg-red-600/80 text-white'
-                        : 'bg-purple-600/80 text-purple-100'
-                    }`}>
-                      {media.type === 'video' ? '▶ Video' : 'Photo'}
-                    </span>
-                  </div>
-
-                  {/* Hover zoom icon */}
-                  <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="p-1.5 rounded-full bg-white/20 backdrop-blur-md">
-                      <ZoomIn className="w-3.5 h-3.5 text-white" />
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* ── THE CEO REEL Video Section ─────────────────────────── */}
         <div className="pt-8 border-t border-white/10">
           <div className="text-center mb-6">
@@ -412,80 +327,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
           )}
         </div>
       </motion.div>
-
-      {/* ── LIGHTBOX MODAL ──────────────────────────────── */}
-      <AnimatePresence>
-        {lightboxItem && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center p-4 sm:p-6"
-            onClick={() => setLightboxItem(null)}
-          >
-            {/* Top bar */}
-            <div
-              className="absolute top-4 left-4 right-4 flex items-center justify-between text-white z-10"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <span className="text-sm font-bold text-white bg-white/10 px-3 py-1 rounded-lg">
-                {lightboxItem.title}
-              </span>
-              <button
-                onClick={() => setLightboxItem(null)}
-                className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer transition-colors"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
-
-            {/* Nav arrows */}
-            {portfolioGalleryItems.length > 1 && (
-              <>
-                <button
-                  onClick={(e) => { e.stopPropagation(); handleLightboxPrev(); }}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all cursor-pointer z-10"
-                >
-                  <ChevronLeft className="w-6 h-6" />
-                </button>
-                <button
-                  onClick={(e) => { e.stopPropagation(); handleLightboxNext(); }}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all cursor-pointer z-10"
-                >
-                  <ChevronRight className="w-6 h-6" />
-                </button>
-              </>
-            )}
-
-            {/* Media content */}
-            <motion.div
-              key={lightboxItem.id}
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl max-h-[82vh] flex items-center justify-center rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black"
-            >
-              {lightboxItem.type === 'image' ? (
-                <img
-                  src={lightboxItem.url}
-                  alt={lightboxItem.title}
-                  className="max-h-[80vh] w-auto max-w-full object-contain rounded-2xl"
-                />
-              ) : (
-                <video
-                  controls
-                  autoPlay
-                  className="max-h-[80vh] w-auto max-w-full rounded-2xl"
-                >
-                  <source src={lightboxItem.url} type="video/mp4" />
-                </video>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 };
