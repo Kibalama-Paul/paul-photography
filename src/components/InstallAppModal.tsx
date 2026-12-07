@@ -29,6 +29,11 @@ export const InstallAppModal: React.FC = () => {
   );
   const [copiedUrl, setCopiedUrl] = useState(false);
 
+  const isAdminRoute =
+    typeof window !== 'undefined' &&
+    (window.location.hash.toLowerCase().includes('admin') ||
+      window.location.pathname.toLowerCase().includes('admin'));
+
   useEffect(() => {
     if (isModalOpen) {
       setSelectedTab(platform === 'ios' ? 'ios' : 'android');
@@ -80,17 +85,19 @@ export const InstallAppModal: React.FC = () => {
             <div className="flex items-center gap-4 pr-8">
               <div className="h-14 w-14 shrink-0 drop-shadow-lg">
                 <img
-                  src="/icons/icon-192.png"
-                  alt="Paul Photography App Icon"
+                  src={isAdminRoute ? '/icons/admin-icon-192.png' : '/icons/icon-192.png'}
+                  alt={isAdminRoute ? 'Paul Admin App Icon' : 'Paul Photography App Icon'}
                   className="h-full w-full object-contain"
                 />
               </div>
               <div>
                 <h2 id="install-app-modal-title" className="text-lg font-bold text-white">
-                  Install Paul Photography
+                  {isAdminRoute ? 'Install Paul Admin' : 'Install Paul Photography'}
                 </h2>
                 <p className="text-xs text-gray-400">
-                  Add to your Home Screen for instant, full-screen access
+                  {isAdminRoute
+                    ? 'Add the Admin Dashboard to your Mac Dock or Home Screen'
+                    : 'Add to your Home Screen for instant, full-screen access'}
                 </p>
               </div>
             </div>

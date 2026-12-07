@@ -25,7 +25,10 @@ function parseRoute(): { page: PageRoute; sessionId?: string; isAdmin?: boolean 
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
   const searchParams = new URLSearchParams(window.location.search);
 
-  // 1. Dedicated Admin routes (/admin-selection and /admin-selction)
+  // 1. Dedicated Admin routes (/admin, /admin-selection and /admin-selction)
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return { page: 'admin' };
+  }
   if (
     pathname === '/admin-selection' ||
     pathname.startsWith('/admin-selection/') ||
@@ -108,6 +111,35 @@ export const App: React.FC = () => {
   }, [theme]);
 
   const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+
+  // ── Dynamic PWA Manifest & Icon switching for Admin Dashboard ──
+  useEffect(() => {
+    const isAdminRoute =
+      currentPage === 'admin' || (currentPage === 'proofing' && isProofingAdmin);
+
+    const manifestLink = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+    const iconLink = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    const appleIconLink = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+    const appleTitleMeta = document.querySelector<HTMLMetaElement>('meta[name="apple-mobile-web-app-title"]');
+    const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+    if (manifestLink) {
+      manifestLink.href = isAdminRoute ? '/admin-manifest.webmanifest' : '/manifest.webmanifest';
+    }
+    if (iconLink) {
+      iconLink.href = isAdminRoute ? '/icons/admin-icon-192.png' : '/icons/icon-192.png';
+    }
+    if (appleIconLink) {
+      appleIconLink.href = isAdminRoute ? '/icons/admin-apple-touch-icon.png' : '/icons/apple-touch-icon.png';
+    }
+    if (appleTitleMeta) {
+      appleTitleMeta.content = isAdminRoute ? 'Paul Admin' : 'Paul Photo';
+    }
+    if (themeColorMeta) {
+      themeColorMeta.content = isAdminRoute ? '#121024' : '#0b0b0f';
+    }
+    document.title = isAdminRoute ? 'Paul Photography • Admin Dashboard' : 'Paul Photography';
+  }, [currentPage, isProofingAdmin]);
 
   // ── Permanent Cross-Device Real-Time Sync Engine ───────────────
   // Hydrates this device on start + listens for real-time cloud updates

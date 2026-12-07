@@ -1,5 +1,15 @@
-const CACHE_NAME = 'paul-photography-v2';
-const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
+const CACHE_NAME = 'paul-photography-v3';
+const APP_SHELL = [
+  '/',
+  '/manifest.webmanifest',
+  '/admin-manifest.webmanifest',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+  '/icons/apple-touch-icon.png',
+  '/icons/admin-icon-192.png',
+  '/icons/admin-icon-512.png',
+  '/icons/admin-apple-touch-icon.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

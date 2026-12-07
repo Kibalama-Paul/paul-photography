@@ -14,6 +14,7 @@ import {
 import { bookingToReceiptData, printReceipt, ReceiptData } from '../utils/receiptGenerator';
 import { fetchAllBookings, approveBookingInCloud, updateBookingStatusInCloud, deleteBookingFromCloud, subscribeToBookingsUpdates, uploadToCloudinary, getCloudinaryPreset, setCloudinaryPreset } from '../utils/cloudSync';
 import { VisitorRecord, fetchAllVisitors, subscribeToLiveVisitors } from '../utils/visitorTracker';
+import { usePwaInstall } from '../utils/pwaInstall';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Lock, KeyRound, Upload, Image as ImageIcon, Trash2, CheckCircle2,
@@ -32,6 +33,7 @@ interface AdminDashboardPageProps {
 const DEFAULT_PIN = '2567';
 
 export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNavigate }) => {
+  const { isStandalone, handleInstallClick } = usePwaInstall();
   // Authentication State
   const [passcode, setPasscode] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
@@ -648,8 +650,18 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
             </button>
           </form>
 
-          <div className="mt-6 pt-4 border-t border-white/10 text-[11px] text-gray-400">
-            Authorized Personnel Only • Paul Photography CMS
+          <div className="mt-6 pt-4 border-t border-white/10 text-[11px] text-gray-400 flex flex-col items-center gap-2.5">
+            <span>Authorized Personnel Only • Paul Photography CMS</span>
+            {!isStandalone && (
+              <button
+                type="button"
+                onClick={handleInstallClick}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-purple-600/80 to-cyan-600/80 hover:from-purple-500 hover:to-cyan-500 text-white text-[11px] font-semibold shadow-sm cursor-pointer transition-all"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Install Admin App</span>
+              </button>
+            )}
           </div>
         </motion.div>
       </div>
@@ -701,7 +713,18 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          {!isStandalone && (
+            <button
+              type="button"
+              onClick={handleInstallClick}
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all shadow-md shadow-purple-900/30"
+            >
+              <Download className="w-4 h-4" />
+              <span>Install Admin App</span>
+            </button>
+          )}
+
           <button
             onClick={() => onNavigate('home')}
             className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all border border-white/10"
