@@ -3,6 +3,7 @@ import { PageRoute } from './types';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { IntroOverlay } from './components/IntroOverlay';
+import { InstallAppModal } from './components/InstallAppModal';
 import { HomePage } from './pages/HomePage';
 import { GalleryPage } from './pages/GalleryPage';
 import { PortfolioPage } from './pages/PortfolioPage';
@@ -211,6 +212,9 @@ export const App: React.FC = () => {
 
       {/* Footer */}
       <Footer onNavigate={handleNavigate} />
+
+      {/* PWA Install App Modal (iOS & Android) */}
+      <InstallAppModal />
 
       {/* Smooth Scroll to Top */}
       <AnimatePresence>

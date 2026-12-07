@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PageRoute } from '../types';
-import { Camera, Calendar, Phone, Image, User, Menu, X, MessageSquare, Tag, Sun, Moon } from 'lucide-react';
+import { Camera, Calendar, Phone, Image, User, Menu, X, MessageSquare, Tag, Sun, Moon, Download } from 'lucide-react';
+import { usePwaInstall } from '../utils/pwaInstall';
 
 interface NavbarProps {
   currentPage: PageRoute;
@@ -17,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { isStandalone, handleInstallClick } = usePwaInstall();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -105,8 +107,20 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Right controls: WhatsApp + Theme toggle */}
-        <div className="hidden lg:flex items-center gap-3">
+        {/* Right controls: Install App + WhatsApp + Theme toggle */}
+        <div className="hidden lg:flex items-center gap-2.5">
+          {!isStandalone && (
+            <button
+              type="button"
+              onClick={handleInstallClick}
+              title="Install Paul Photography app on iOS or Android"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wider bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white shadow-md shadow-purple-900/30 transition-all hover:scale-105 cursor-pointer whitespace-nowrap"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Install App</span>
+            </button>
+          )}
+
           <a
             href="https://wa.me/256757460297"
             target="_blank"
@@ -137,6 +151,18 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile controls */}
         <div className="flex md:hidden items-center gap-2">
+          {!isStandalone && (
+            <button
+              type="button"
+              onClick={handleInstallClick}
+              aria-label="Install App"
+              title="Install App on iOS or Android"
+              className="flex items-center gap-1 px-2.5 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-cyan-600 text-white text-[11px] font-semibold cursor-pointer shadow-sm"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>App</span>
+            </button>
+          )}
 
           {/* Theme toggle (mobile) */}
           <button
@@ -200,6 +226,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               );
             })}
+            {!isStandalone && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  handleInstallClick();
+                }}
+                className="flex items-center justify-center gap-2 mt-2 px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-purple-600 to-cyan-600 text-white cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>Install App (iOS &amp; Android)</span>
+              </button>
+            )}
             <a
               href="https://wa.me/256757460297"
               target="_blank"

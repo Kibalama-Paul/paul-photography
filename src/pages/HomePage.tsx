@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { PageRoute } from '../types';
 import { motion } from 'framer-motion';
-import { ArrowRight, MessageCircle, ExternalLink, RefreshCw } from 'lucide-react';
+import { ArrowRight, MessageCircle, ExternalLink, RefreshCw, Smartphone } from 'lucide-react';
 import { getFeaturedGalleryItems } from '../utils/galleryStore';
+import { usePwaInstall } from '../utils/pwaInstall';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute) => void;
@@ -11,6 +12,7 @@ interface HomePageProps {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [sampleCards, setSampleCards] = useState(() => getFeaturedGalleryItems());
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
+  const { isStandalone, handleInstallClick } = usePwaInstall();
 
   useEffect(() => {
     const handleUpdate = () => setSampleCards(getFeaturedGalleryItems());
@@ -139,6 +141,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <span>WhatsApp Channel</span>
               <ExternalLink className="w-3 h-3 opacity-70" />
             </a>
+            {!isStandalone && (
+              <button
+                type="button"
+                onClick={handleInstallClick}
+                className="glass-button px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-300 hover:text-cyan-200 uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+              >
+                <Smartphone className="w-4 h-4" />
+                <span>Install App</span>
+              </button>
+            )}
           </motion.div>
         </motion.div>
 

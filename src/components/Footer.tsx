@@ -1,12 +1,15 @@
 import React from 'react';
 import { PageRoute } from '../types';
-import { Mail, Phone, ExternalLink } from 'lucide-react';
+import { Mail, Phone, ExternalLink, Download } from 'lucide-react';
+import { usePwaInstall } from '../utils/pwaInstall';
 
 interface FooterProps {
   onNavigate?: (page: PageRoute) => void;
 }
 
 export const Footer: React.FC<FooterProps> = () => {
+  const { isStandalone, handleInstallClick } = usePwaInstall();
+
   return (
     <footer className="relative z-20 border-t border-white/10 bg-black/80 backdrop-blur-md text-gray-300 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -36,6 +39,16 @@ export const Footer: React.FC<FooterProps> = () => {
               <span>Instant WhatsApp Hotline</span>
               <ExternalLink className="w-3 h-3" />
             </a>
+            {!isStandalone && (
+              <button
+                type="button"
+                onClick={handleInstallClick}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600/20 text-purple-300 border border-purple-500/30 text-xs font-medium hover:bg-purple-600/30 transition-all cursor-pointer"
+              >
+                <Download className="w-3 h-3" />
+                <span>Install App (iOS &amp; Android)</span>
+              </button>
+            )}
           </div>
 
           <div className="text-xs text-gray-500 text-center sm:text-right">
