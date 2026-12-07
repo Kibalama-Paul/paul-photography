@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageRoute } from '../types';
-import { Mail, Phone, ExternalLink, Download } from 'lucide-react';
+import { Mail, Phone, ExternalLink, Download, Snowflake } from 'lucide-react';
 import { usePwaInstall } from '../utils/pwaInstall';
 
 interface FooterProps {
@@ -51,8 +51,12 @@ export const Footer: React.FC<FooterProps> = () => {
             )}
           </div>
 
-          <div className="text-xs text-gray-500 text-center sm:text-right">
-            <span>© {new Date().getFullYear()} Paul Photography. All rights reserved.</span>
+          <div className="text-xs text-gray-500 text-center sm:text-right space-y-1">
+            <div className="inline-flex items-center justify-center sm:justify-end gap-1.5 text-[11px] font-medium christmas-footer-note">
+              <Snowflake className="w-3.5 h-3.5" />
+              <span>Merry Christmas &amp; Happy Holidays from Paul Photography</span>
+            </div>
+            <div className="block">© {new Date().getFullYear()} Paul Photography. All rights reserved.</div>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PageRoute } from '../types';
 import { motion } from 'framer-motion';
-import { ArrowRight, MessageCircle, ExternalLink, RefreshCw, Smartphone } from 'lucide-react';
+import { ArrowRight, MessageCircle, ExternalLink, RefreshCw, Smartphone, Snowflake, Sparkles } from 'lucide-react';
 import { getFeaturedGalleryItems } from '../utils/galleryStore';
 import { usePwaInstall } from '../utils/pwaInstall';
 
@@ -57,6 +57,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {/* Subtle decorative glow */}
           <div className="absolute -top-24 -left-24 w-48 h-48 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-20 -right-20 w-40 h-40 bg-red-500/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
+
+          {/* Christmas Season Announcement */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+            className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-900/80 via-rose-900/75 to-emerald-900/80 border border-amber-300/35 shadow-lg shadow-red-950/20 mb-5"
+          >
+            <Snowflake className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+            <span className="text-[11px] sm:text-xs font-semibold tracking-wide text-amber-50">
+              Merry Christmas • Festive Season Shoots Open
+            </span>
+            <button
+              type="button"
+              onClick={() => onNavigate('booking')}
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-300/20 hover:bg-amber-300/30 border border-amber-200/30 text-[10px] sm:text-[11px] font-bold text-amber-200 transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>Book Holiday Slot</span>
+            </button>
+          </motion.div>
 
           {/* Heading */}
 

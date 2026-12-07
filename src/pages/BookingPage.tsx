@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Clock, User, Phone, CheckCircle2, MessageCircle,
   ExternalLink, ShieldCheck, MapPin, Wallet, Copy, Check, Smartphone,
-  AlertCircle, Hourglass, Sparkles, BadgeCheck, XCircle, ShieldX, Printer
+  AlertCircle, Hourglass, Sparkles, BadgeCheck, XCircle, ShieldX, Printer, Snowflake
 } from 'lucide-react';
 import { bookingToReceiptData, printReceipt } from '../utils/receiptGenerator';
 import { saveBookingToCloud, subscribeToBookingApproval } from '../utils/cloudSync';
@@ -144,6 +144,7 @@ export const BookingPage: React.FC = () => {
   const AIRTEL_NAME = 'Kawulukusi Godfrey';
 
   const shootTypes = [
+    "Christmas & Holiday Shoot",
     "Reels", "Wedding", "Graphics Design", "Web and APP development",
     "Kwanjula", "Nikkah", "Kuhingira", "Birthday party",
     "Indoor Photoshoot", "Outdoor Photoshoot", "Kukyala",
@@ -483,6 +484,10 @@ export const BookingPage: React.FC = () => {
         <motion.div initial={{ opacity: 0, y: 30, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.6 }} className="glass-panel-light rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
           <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-red-900/80 to-emerald-900/80 border border-amber-300/35 text-[11px] font-semibold text-amber-100 mb-3 shadow-sm">
+              <Snowflake className="w-3.5 h-3.5 text-amber-300" />
+              <span>Christmas Season Bookings Open</span>
+            </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Book Your Photoshoot</h1>
             <p className="text-sm text-gray-300 mt-2">
               Reserve your slot with Paul Photography. After payment, your booking goes to CEO Kibalama Paul for review — you'll be notified here once approved.

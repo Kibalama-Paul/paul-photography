@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Snowflake } from 'lucide-react';
 
 interface IntroOverlayProps {
   onComplete?: () => void;
@@ -75,6 +76,16 @@ export const IntroOverlay: React.FC<IntroOverlayProps> = ({ onComplete }) => {
               transition={{ delay: 0.5, duration: 1.2 }}
               className="h-0.5 bg-gradient-to-r from-purple-500 via-cyan-400 to-purple-500 rounded-full mt-4"
             />
+
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.85, duration: 0.6 }}
+              className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-red-900/60 via-emerald-900/50 to-amber-900/50 border border-amber-400/30 text-[11px] font-medium tracking-wider uppercase text-amber-100"
+            >
+              <Snowflake className="w-3 h-3 text-amber-300" />
+              <span>Merry Christmas • Season&apos;s Greetings</span>
+            </motion.div>
 
             <span className="text-[11px] text-gray-500 mt-6 tracking-wide">
               Click anywhere to skip

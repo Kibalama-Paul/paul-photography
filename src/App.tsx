@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { IntroOverlay } from './components/IntroOverlay';
 import { InstallAppModal } from './components/InstallAppModal';
+import { ChristmasSnowfall } from './components/ChristmasSnowfall';
 import { HomePage } from './pages/HomePage';
 import { GalleryPage } from './pages/GalleryPage';
 import { PortfolioPage } from './pages/PortfolioPage';
@@ -177,6 +178,9 @@ export const App: React.FC = () => {
     >
       {/* Opening Intro Animation */}
       <IntroOverlay />
+
+      {/* Subtle Christmas Season Snowfall on public pages */}
+      {currentPage !== 'admin' && currentPage !== 'proofing' && <ChristmasSnowfall />}
 
       {/* Navigation */}
       {currentPage !== 'admin' && (
