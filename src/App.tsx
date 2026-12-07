@@ -173,7 +173,7 @@ export const App: React.FC = () => {
   return (
     <div
       id="app-root"
-      className="min-h-screen bg-[#0a0a0e] text-slate-100 flex flex-col font-sans selection:bg-purple-600 selection:text-white relative"
+      className="min-h-screen bg-[#0a0a0e] text-slate-100 flex flex-col font-sans selection:bg-purple-600 selection:text-white relative overflow-x-clip"
     >
       {/* Opening Intro Animation */}
       <IntroOverlay />
@@ -189,7 +189,7 @@ export const App: React.FC = () => {
       )}
 
       {/* Main Page Area with AnimatePresence Page Transition */}
-      <main className="flex-1">
+      <main className="flex-1 safe-main-top">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentPage}
@@ -224,7 +224,7 @@ export const App: React.FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-6 right-6 z-30 p-3 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white shadow-xl shadow-purple-900/40 hover:scale-110 active:scale-95 transition-all cursor-pointer border border-white/20"
+            className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+1.25rem)] right-[calc(env(safe-area-inset-right,0px)+1.25rem)] z-30 p-3 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white shadow-xl shadow-purple-900/40 hover:scale-110 active:scale-95 transition-all cursor-pointer border border-white/20"
             aria-label="Scroll to top"
           >
             <ArrowUp className="w-5 h-5" />

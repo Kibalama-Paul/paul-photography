@@ -11,7 +11,7 @@ export const Footer: React.FC<FooterProps> = () => {
   const { isStandalone, handleInstallClick } = usePwaInstall();
 
   return (
-    <footer className="relative z-20 border-t border-white/10 bg-black/80 backdrop-blur-md text-gray-300 py-8">
+    <footer className="relative z-20 border-t border-white/10 bg-black/80 backdrop-blur-md text-gray-300 pt-8 safe-footer-pad safe-header-pad">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Direct Contact info */}

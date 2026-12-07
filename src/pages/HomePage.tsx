@@ -145,7 +145,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="glass-button px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-300 hover:text-cyan-200 uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                className="glass-button px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-300 hover:text-cyan-200 uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
               >
                 <Smartphone className="w-4 h-4" />
                 <span>Install App</span>
@@ -161,11 +161,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           transition={{ delay: 0.7, duration: 0.7 }}
           className="w-full mt-12 text-center"
         >
-          <div className="flex items-center justify-between mb-4 px-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 px-1 sm:px-2">
             <div className="text-left">
-              <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+              <h2 className="text-base sm:text-xl font-bold text-white flex flex-wrap items-center gap-2">
                 <span>Featured Flip Cards</span>
-                <span className="text-xs font-normal text-purple-300 px-2 py-0.5 rounded-full bg-purple-900/40 border border-purple-500/30">
+                <span className="text-[11px] sm:text-xs font-normal text-purple-300 px-2 py-0.5 rounded-full bg-purple-900/40 border border-purple-500/30 whitespace-nowrap">
                   Hover or tap to flip 3D
                 </span>
               </h2>
@@ -173,7 +173,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
             <button
               onClick={() => onNavigate('gallery')}
-              className="text-xs font-medium text-cyan-400 hover:text-cyan-300 flex items-center gap-1 cursor-pointer"
+              className="text-xs font-medium text-cyan-400 hover:text-cyan-300 flex items-center gap-1 cursor-pointer shrink-0"
             >
               <span>Explore All 100+</span>
               <ArrowRight className="w-3.5 h-3.5" />

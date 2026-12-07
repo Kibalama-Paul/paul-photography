@@ -176,8 +176,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       aria-label={`Viewing ${activePhoto.filename}`}
     >
       {/* Top Lightbox Bar */}
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] pb-3 sm:px-6">
+        <div className="flex items-center gap-2 sm:gap-3">
           <span className="font-mono text-xs tabular-nums text-zinc-400">
             {currentIndex + 1} / {photos.length}
           </span>
@@ -191,7 +191,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {/* Slideshow button */}
           {onOpenSlideshow && (
             <button
@@ -236,7 +236,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             onClick={toggleFullscreen}
             aria-label="Toggle Fullscreen"
             title="Toggle fullscreen"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
+            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
           >
             {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
           </button>
@@ -327,7 +327,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 draggable={false}
                 onContextMenu={(e) => e.preventDefault()}
                 onDragStart={(e) => e.preventDefault()}
-                className="max-h-[calc(100vh-190px)] max-w-full select-none object-contain transition-transform duration-200 ease-out pointer-events-none"
+                className="max-h-[calc(100dvh-210px)] max-w-full select-none object-contain transition-transform duration-200 ease-out pointer-events-none"
                 style={{
                   transform: `scale(${zoomScale})`,
                   transformOrigin: `${panOrigin.x}% ${panOrigin.y}%`,
@@ -360,7 +360,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       </div>
 
       {/* Bottom Notes & EXIF Bar */}
-      <div className="border-t border-white/10 px-4 py-3 sm:px-6">
+      <div className="border-t border-white/10 px-3 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] sm:px-6">
         <div className="mx-auto flex max-w-3xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
           <div className="flex flex-1 items-center gap-2.5 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2">
             <MessageSquare size={15} className="shrink-0 text-zinc-400" />

@@ -100,14 +100,14 @@ export const FavoritesBar: React.FC<FavoritesBarProps> = ({
       {/* Sticky Pixieset Navigation & Action Toolbar */}
       <div
         id="gallery-sticky-bar"
-        className={`sticky top-3 z-20 mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 shadow-sm backdrop-blur-md transition-all ${t.toolbarBg}`}
+        className={`sticky top-[calc(env(safe-area-inset-top,0px)+4.5rem)] z-20 mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 shadow-sm backdrop-blur-md transition-all ${t.toolbarBg}`}
         role="region"
         aria-label="Gallery filter and action controls"
       >
         {/* Left: Filter Tabs (All Photos vs My Favorites) */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex max-w-full flex-wrap items-center gap-2">
           <div
-            className={`inline-flex items-center gap-1 rounded-lg p-1 ${t.tabContainerBg}`}
+            className={`inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-lg p-1 ${t.tabContainerBg}`}
             role="tablist"
             aria-label="Filter gallery photos"
           >

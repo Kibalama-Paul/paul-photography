@@ -35,7 +35,7 @@ export const PixiesetCoverHero: React.FC<PixiesetCoverHeroProps> = ({
   // 1. FULL-BLEED IMMERSIVE COVER (Signature Pixieset Hero Style)
   if (headerStyle === 'full-bleed' && coverPhoto) {
     return (
-      <div className="relative mb-10 -mt-6 -mx-4 sm:-mx-6 lg:-mx-8 min-h-[75vh] sm:min-h-[85vh] flex flex-col justify-between overflow-hidden shadow-2xl">
+      <div className="relative mb-10 -mt-6 -mx-4 sm:-mx-6 lg:-mx-8 min-h-[70dvh] sm:min-h-[85dvh] flex flex-col justify-between overflow-hidden shadow-2xl">
         {/* Background Image with Dark Vignette */}
         <div className="absolute inset-0 z-0">
           <img

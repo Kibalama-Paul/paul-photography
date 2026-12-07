@@ -184,7 +184,7 @@ export const PixiesetCompareModal: React.FC<PixiesetCompareModalProps> = ({
               draggable={false}
               onContextMenu={(e) => e.preventDefault()}
               onDragStart={(e) => e.preventDefault()}
-              className="max-h-[calc(100vh-220px)] max-w-full select-none object-contain transition-transform duration-200 pointer-events-none"
+              className="max-h-[calc(100dvh-220px)] max-w-full select-none object-contain transition-transform duration-200 pointer-events-none"
               style={{ transform: `scale(${zoomScale})` }}
             />
           </div>
@@ -242,7 +242,7 @@ export const PixiesetCompareModal: React.FC<PixiesetCompareModalProps> = ({
               draggable={false}
               onContextMenu={(e) => e.preventDefault()}
               onDragStart={(e) => e.preventDefault()}
-              className="max-h-[calc(100vh-220px)] max-w-full select-none object-contain transition-transform duration-200 pointer-events-none"
+              className="max-h-[calc(100dvh-220px)] max-w-full select-none object-contain transition-transform duration-200 pointer-events-none"
               style={{ transform: `scale(${zoomScale})` }}
             />
           </div>

@@ -44,10 +44,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 safe-header-pad ${
         isScrolled
-          ? 'backdrop-blur-md border-b shadow-lg py-2.5'
-          : 'backdrop-blur-sm py-4'
+          ? 'backdrop-blur-md border-b shadow-lg safe-header-top-scrolled'
+          : 'backdrop-blur-sm safe-header-top-default'
       } ${isLight
         ? isScrolled
           ? 'bg-white/90 border-black/8 shadow-black/10'
@@ -57,14 +57,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'bg-black/25 border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-1 sm:px-4 lg:px-6 flex items-center justify-between gap-2">
 
         {/* Brand */}
         <button
           onClick={() => handleNavClick('home')}
-          className="flex items-center gap-3 group text-left focus:outline-none cursor-pointer"
+          className="flex items-center gap-2 sm:gap-3 group text-left focus:outline-none cursor-pointer min-w-0"
         >
-          <div className="relative h-11 w-11 rounded-xl overflow-hidden p-1 bg-black/60 border border-amber-500/30 group-hover:border-amber-400 group-hover:scale-105 transition-all duration-300 shadow-md shadow-amber-950/20">
+          <div className="relative h-9 w-9 sm:h-11 sm:w-11 shrink-0 rounded-xl overflow-hidden p-1 bg-black/60 border border-amber-500/30 group-hover:border-amber-400 group-hover:scale-105 transition-all duration-300 shadow-md shadow-amber-950/20">
             <img
               src="/logo.png"
               alt="Paul Photography"
@@ -74,18 +74,18 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
             />
           </div>
-          <div>
-            <span className={`text-base font-bold tracking-wider transition-colors ${isLight ? 'text-gray-900 group-hover:text-purple-700' : 'text-white group-hover:text-cyan-300'}`}>
+          <div className="min-w-0">
+            <span className={`block truncate text-xs sm:text-base font-bold tracking-wide sm:tracking-wider transition-colors ${isLight ? 'text-gray-900 group-hover:text-purple-700' : 'text-white group-hover:text-cyan-300'}`}>
               PAUL PHOTOGRAPHY
             </span>
-            <span className={`block text-[10px] tracking-widest font-light uppercase ${isLight ? 'text-gray-500' : 'text-gray-400'}`}>
+            <span className={`block truncate text-[9px] sm:text-[10px] tracking-wider sm:tracking-widest font-light uppercase ${isLight ? 'text-gray-500' : 'text-gray-400'}`}>
               Moments Preserved
             </span>
           </div>
         </button>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1.5 lg:gap-2">
+        <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
           {navItems.map((item) => {
             const isActive = currentPage === item.page;
             return (
@@ -108,13 +108,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right controls: Install App + WhatsApp + Theme toggle */}
-        <div className="hidden lg:flex items-center gap-2.5">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           {!isStandalone && (
             <button
               type="button"
               onClick={handleInstallClick}
               title="Install Paul Photography app on iOS or Android"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wider bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white shadow-md shadow-purple-900/30 transition-all hover:scale-105 cursor-pointer whitespace-nowrap"
+              className="install-app-cta flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold tracking-wider bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white shadow-md shadow-purple-900/30 transition-all hover:scale-105 cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Install App</span>
@@ -125,10 +125,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             href="https://wa.me/256757460297"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-emerald-600/90 hover:bg-emerald-500 text-white shadow-md shadow-emerald-900/30 transition-all hover:scale-105"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-emerald-600/90 hover:bg-emerald-500 text-white shadow-md shadow-emerald-900/30 transition-all hover:scale-105 whitespace-nowrap"
           >
             <MessageSquare className="w-4 h-4" />
-            <span>WhatsApp</span>
+            <span className="hidden xl:inline">WhatsApp</span>
           </a>
 
           {/* Theme Toggle */}
@@ -136,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onToggleTheme}
             aria-label={`Switch to ${isLight ? 'dark' : 'light'} mode`}
             title={`Switch to ${isLight ? 'dark' : 'light'} mode`}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap ${
               isLight
                 ? 'bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100'
                 : 'bg-white/10 border-white/20 text-gray-200 hover:bg-white/20'
@@ -149,26 +149,26 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </div>
 
-        {/* Mobile controls */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Mobile & Tablet controls (fits 375px iPhone 11 Pro cleanly) */}
+        <div className="flex lg:hidden items-center gap-1.5 shrink-0">
           {!isStandalone && (
             <button
               type="button"
               onClick={handleInstallClick}
               aria-label="Install App"
               title="Install App on iOS or Android"
-              className="flex items-center gap-1 px-2.5 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-cyan-600 text-white text-[11px] font-semibold cursor-pointer shadow-sm"
+              className="install-app-cta flex items-center gap-1 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg bg-gradient-to-r from-purple-600 to-cyan-600 text-white text-[11px] sm:text-xs font-semibold cursor-pointer shadow-sm whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>App</span>
             </button>
           )}
 
-          {/* Theme toggle (mobile) */}
+          {/* Theme toggle (mobile/tablet) */}
           <button
             onClick={onToggleTheme}
             aria-label="Toggle theme"
-            className={`p-2 rounded-lg text-sm transition-all cursor-pointer ${
+            className={`p-1.5 sm:p-2 rounded-lg text-sm transition-all cursor-pointer ${
               isLight
                 ? 'bg-amber-100 text-amber-700'
                 : 'bg-white/10 text-yellow-300'
@@ -181,7 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             href="https://wa.me/256757460297"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg bg-emerald-600/80 text-white text-xs"
+            className="p-1.5 sm:p-2 rounded-lg bg-emerald-600/80 text-white text-xs"
             aria-label="WhatsApp"
           >
             <MessageSquare className="w-4 h-4" />
@@ -189,19 +189,19 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 rounded-xl focus:outline-none cursor-pointer transition-all ${
+            className={`p-1.5 sm:p-2 rounded-xl focus:outline-none cursor-pointer transition-all ${
               isLight ? 'bg-black/8 text-gray-800 hover:bg-black/12' : 'bg-white/10 text-white hover:bg-white/20'
             }`}
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile & Tablet Menu */}
       {mobileMenuOpen && (
-        <div className={`md:hidden backdrop-blur-xl border-b px-4 pt-3 pb-6 ${
+        <div className={`lg:hidden backdrop-blur-xl border-b px-4 pt-3 max-h-[calc(100dvh-4.5rem)] overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+1.5rem)] ${
           isLight
             ? 'bg-white/97 border-black/8'
             : 'bg-neutral-950/95 border-white/10'
@@ -233,7 +233,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setMobileMenuOpen(false);
                   handleInstallClick();
                 }}
-                className="flex items-center justify-center gap-2 mt-2 px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-purple-600 to-cyan-600 text-white cursor-pointer"
+                className="install-app-cta flex items-center justify-center gap-2 mt-2 px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-purple-600 to-cyan-600 text-white cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Install App (iOS &amp; Android)</span>

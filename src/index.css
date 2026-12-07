@@ -3,6 +3,8 @@
 html {
   scroll-behavior: smooth;
   font-family: var(--font-body, 'Plus Jakarta Sans', 'Inter', sans-serif);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -41,7 +43,44 @@ body {
   background-color: var(--bg-base);
   color: var(--text-primary);
   letter-spacing: -0.01em;
+  overflow-x: clip;
   transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Dynamic viewport height for iOS Safari & standalone PWAs (iPhone 11 Pro, etc.) */
+.min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Safe-area utilities for notched iOS devices (iPhone 11 Pro, etc.) */
+.safe-header-pad {
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+.safe-header-top-default {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.85rem);
+  padding-bottom: 0.85rem;
+}
+
+.safe-header-top-scrolled {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.6rem);
+  padding-bottom: 0.6rem;
+}
+
+.safe-main-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-footer-pad {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2rem);
 }
 
 /* Headings Typography */
@@ -106,13 +145,17 @@ html.light header .text-gray-200,
 html.light header .text-gray-400 { color: #475569 !important; }
 html.light header button:hover { background: rgba(0,0,0,0.06) !important; }
 html.light header .text-cyan-300 { color: #0e7490 !important; }
+html.light header .install-app-cta,
+html.light header .install-app-cta * { color: #ffffff !important; }
 
 /* Mobile menu */
-html.light .md\:hidden.bg-neutral-950\/95 {
+html.light .md\:hidden.bg-neutral-950\/95,
+html.light .lg\:hidden.bg-neutral-950\/95 {
   background: rgba(255,255,255,0.97) !important;
   border-color: rgba(0,0,0,0.08) !important;
 }
-html.light .md\:hidden .text-gray-300 { color: #374151 !important; }
+html.light .md\:hidden .text-gray-300,
+html.light .lg\:hidden .text-gray-300 { color: #374151 !important; }
 
 /* Glass panels */
 html.light .glass-panel {

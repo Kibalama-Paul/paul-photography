@@ -241,7 +241,7 @@ export const GalleryPage: React.FC = () => {
           >
             {/* Top Toolbar */}
             <div
-              className="absolute top-4 left-4 right-4 flex items-center justify-between text-white z-10"
+              className="absolute top-[calc(env(safe-area-inset-top,0px)+1rem)] left-3 right-3 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2 text-white z-10"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center gap-3">
@@ -326,7 +326,7 @@ export const GalleryPage: React.FC = () => {
 
             {/* Bottom info */}
             <div
-              className="absolute bottom-4 text-center text-xs text-gray-400"
+              className="absolute bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] left-4 right-4 text-center text-xs text-gray-400"
               onClick={(e) => e.stopPropagation()}
             >
               <p>Paul Photography • Use left / right arrows to navigate all 100+ captures</p>
